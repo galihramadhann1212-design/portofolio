@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mario World | Portofolio Galih</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        mario: {
+                            sky: '#5c94fc',
+                            red: '#e52521',
+                            green: '#43b047',
+                            darkgreen: '#2d7d31',
+                            coin: '#fbd000',
+                            ground: '#c84c0c',
+                            brick: '#9b3000',
+                            dark: '#000000'
+                        }
+                    },
+                    fontFamily: {
+                        pixel: ['"Press Start 2P"', 'cursive'],
+                        retro: ['VT323', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-padding-top: 80px; 
+        }
+
+        body {
+            background-color: #5c94fc;
+            image-rendering: pixelated;
+        }
+        
+        .pixel-border {
+            border: 4px solid #000;
+            position: relative;
+            background: white;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.2);
+        }
+
+        .pipe-nav {
+            background: linear-gradient(to right, #2d7d31 0%, #43b047 20%, #43b047 80%, #2d7d31 100%);
+            border: 4px solid #000;
+        }
+
+        .ground-texture {
+            background: #c84c0c;
+            background-image: 
+                linear-gradient(45deg, #9b3000 25%, transparent 25%), 
+                linear-gradient(-45deg, #9b3000 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #9b3000 75%),
+                linear-gradient(-45deg, transparent 75%, #9b3000 75%);
+            background-size: 20px 20px;
+            border-top: 6px solid #000;
+        }
+
+        @keyframes spin {
+            0% { transform: scaleX(1); }
+            50% { transform: scaleX(0); }
+            100% { transform: scaleX(1); }
+        }
+        .coin {
+            width: 20px;
+            height: 24px;
+            background: #fbd000;
+            border: 3px solid #000;
+            display: inline-block;
+            animation: spin 0.6s steps(4) infinite;
+        }
+
+        .btn-pixel {
+            display: inline-block;
+            padding: 12px 24px;
+            border: 4px solid #000;
+            position: relative;
+            text-align: center;
+            box-shadow: 6px 6px 0px #000;
+            transition: all 0.05s ease-in-out;
+            cursor: pointer;
+            user-select: none;
+        }
+        .btn-pixel:hover {
+            transform: translateY(-2px);
+            box-shadow: 8px 8px 0px #000;
+        }
+        .btn-pixel:active {
+            box-shadow: 0px 0px 0px #000;
+            transform: translate(6px, 6px);
+        }
+
+        @keyframes walk {
+            0% { transform: translateX(-20px); }
+            100% { transform: translateX(20px); }
+        }
+        .walking {
+            animation: walk 1s ease-in-out infinite alternate;
+        }
+
+        .pixel-icon-container {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="font-retro antialiased text-2xl">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full z-50 top-0 p-2">
+        <div class="max-w-6xl mx-auto flex justify-between items-center pipe-nav px-4 py-2 shadow-xl">
+            <div class="font-pixel text-white text-[10px] md:text-sm flex items-center gap-2">
+                <i class="fa-solid fa-circle-user text-xl text-mario-red bg-white p-1 pixel-border"></i>
+                <span class="hidden sm:inline uppercase tracking-tighter">Galih Ramadhan</span>
+            </div>
+            <div class="flex gap-2 sm:gap-4 font-pixel text-[8px] md:text-[10px] text-white">
+                <a href="#hero" class="hover:text-mario-coin transition border-b-2 border-transparent hover:border-mario-coin pb-1">HOME</a>
+                <a href="#skills" class="hover:text-mario-coin transition border-b-2 border-transparent hover:border-mario-coin pb-1">ITEMS</a>
+                <a href="#experience" class="hover:text-mario-coin transition border-b-2 border-transparent hover:border-mario-coin pb-1">STAGE</a>
+                <a href="#blog" class="hover:text-mario-coin transition border-b-2 border-transparent hover:border-mario-coin pb-1">SAVED</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: HERO -->
+    <section id="hero" class="min-h-screen flex flex-col items-center justify-center relative overflow-hidden pt-20 text-center px-4">
+        <div class="absolute top-40 left-10 opacity-40"><i class="fa-solid fa-cloud text-white text-8xl"></i></div>
+        <div class="absolute bottom-40 right-10 opacity-40"><i class="fa-solid fa-cloud text-white text-9xl"></i></div>
+        
+        <div class="z-10">
+            <div class="mb-8 flex justify-center items-end gap-2">
+                <div class="text-4xl walking text-mario-red"><i class="fa-solid fa-person-running"></i></div>
+                <div class="bg-mario-coin p-2 pixel-border font-pixel text-[10px]">?</div>
+                <div class="text-4xl walking text-mario-green" style="animation-delay: 0.5s;"><i class="fa-solid fa-person-walking"></i></div>
+            </div>
+
+            <h1 class="font-pixel text-3xl md:text-5xl text-white drop-shadow-[4px_4px_0px_#000] mb-6 leading-tight">
+                WORLD 1-1<br>
+                <span class="text-mario-coin uppercase">MY BASE</span>
+            </h1>
+            
+            <p class="text-3xl text-white drop-shadow-[2px_2px_0px_#000] max-w-3xl mx-auto mb-10 leading-relaxed italic">
+                "Oi Brayy!! Selamat Datang Di Petualangan Gua! Gua Galih Ramadhan, Seorang Murid SMK Cyber Media Dengan Jurusan Jaringan Dan Komputer Yang Siap Lompat Tinggi Demi Ngeraih Koin Dan Nyelesain Level Serta Ngalahin Final Bos!"
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-8 font-pixel">
+                <a href="#skills" class="btn-pixel bg-mario-green text-white text-[12px] md:text-[14px]">START GAME</a>
+                <a href="https://www.instagram.com/gaallerrr" target="_blank" class="btn-pixel bg-white text-black text-[12px] md:text-[14px]">INSTAGRAM</a>
+            </div>
+        </div>
+        <div class="absolute bottom-0 w-full h-16 ground-texture"></div>
+    </section>
+
+    <!-- SECTION 2: ITEMS (SKILLS) -->
+    <section id="skills" class="py-24 bg-mario-ground border-y-8 border-mario-dark">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="mb-16"><div class="coin mb-4"></div><h2 class="font-pixel text-3xl text-white drop-shadow-[3px_3px_0px_#000] uppercase">Collected Items</h2></div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Networking - Pipe Icon -->
+                <div class="bg-mario-coin pixel-border p-6 hover:scale-105 transition-transform">
+                    <div class="pixel-icon-container">
+                        <svg viewBox="0 0 16 16" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="6" width="12" height="10" fill="#2d7d31" stroke="black" stroke-width="1"/>
+                            <rect x="1" y="2" width="14" height="4" fill="#43b047" stroke="black" stroke-width="1"/>
+                        </svg>
+                    </div>
+                    <p class="font-pixel text-[10px] text-black">NETWORKING</p>
+                </div>
+                <!-- Hardware - Brick Block -->
+                <div class="bg-mario-coin pixel-border p-6 hover:scale-105 transition-transform">
+                    <div class="pixel-icon-container">
+                        <svg viewBox="0 0 16 16" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="1" y="1" width="14" height="14" fill="#9b3000" stroke="black" stroke-width="1"/>
+                            <rect x="2" y="2" width="5" height="3" fill="#c84c0c"/>
+                            <rect x="9" y="2" width="5" height="3" fill="#c84c0c"/>
+                            <rect x="2" y="11" width="5" height="3" fill="#c84c0c"/>
+                            <rect x="9" y="11" width="5" height="3" fill="#c84c0c"/>
+                        </svg>
+                    </div>
+                    <p class="font-pixel text-[10px] text-black">HARDWARE</p>
+                </div>
+                <!-- Linux - Mushroom -->
+                <div class="bg-mario-coin pixel-border p-6 hover:scale-105 transition-transform">
+                    <div class="pixel-icon-container">
+                        <svg viewBox="0 0 16 16" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M2 8C2 4.68629 4.68629 2 8 2C11.3137 2 14 4.68629 14 8H2Z" fill="#e52521" stroke="black" stroke-width="1"/>
+                            <rect x="5" y="8" width="6" height="6" fill="#fce4b3" stroke="black" stroke-width="1"/>
+                            <circle cx="5" cy="5" r="1.5" fill="white"/>
+                            <circle cx="11" cy="5" r="1.5" fill="white"/>
+                        </svg>
+                    </div>
+                    <p class="font-pixel text-[10px] text-black">LINUX</p>
+                </div>
+                <!-- Coding - Star -->
+                <div class="bg-mario-coin pixel-border p-6 hover:scale-105 transition-transform">
+                    <div class="pixel-icon-container">
+                        <svg viewBox="0 0 16 16" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 1L10.5 6H15.5L11.5 9L13 15L8 12L3 15L4.5 9L0.5 6H5.5L8 1Z" fill="#fbd000" stroke="black" stroke-width="1"/>
+                            <rect x="6.5" y="6" width="1" height="2" fill="black"/>
+                            <rect x="8.5" y="6" width="1" height="2" fill="black"/>
+                        </svg>
+                    </div>
+                    <p class="font-pixel text-[10px] text-black">CODING</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: STAGE HISTORY (EXPERIENCE) -->
+    <section id="experience" class="py-24 bg-gray-900 relative">
+        <div class="max-w-4xl mx-auto px-4 text-2xl">
+            <h2 class="font-pixel text-3xl text-mario-coin text-center mb-16 uppercase">Stage History</h2>
+            <div class="space-y-12">
+                <div class="flex gap-4">
+                    <div class="w-10 h-10 bg-mario-red pixel-border flex items-center justify-center text-white font-pixel text-xs shrink-0">G</div>
+                    <div class="bg-white pixel-border p-6 flex-grow">
+                        <p class="font-pixel text-[8px] text-mario-red uppercase">Stage SMK | Sekarang</p>
+                        <h3 class="font-pixel text-sm my-2 text-black leading-relaxed">SMK CYBER MEDIA</h3>
+                        <p class="text-gray-600">Fokus Mendalami Bidang Jaringan Dan Komputer.</p>
+                    </div>
+                </div>
+                <div class="flex gap-4">
+                    <div class="w-10 h-10 bg-mario-coin pixel-border flex items-center justify-center text-black shrink-0"><i class="fa-solid fa-star text-xs animate-pulse"></i></div>
+                    <div class="bg-white pixel-border p-6 flex-grow border-l-8 border-mario-coin">
+                        <p class="font-pixel text-[8px] text-yellow-600 uppercase">Special Stage | Internship</p>
+                        <h3 class="font-pixel text-sm my-2 text-black leading-relaxed">KEMENDIKBUD</h3>
+                        <p class="text-gray-600">Melaksanakan Praktek Kerja Lapangan (PKL).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: SAVED SLOTS (PROJECTS) -->
+    <section id="blog" class="py-24 bg-mario-sky border-t-8 border-mario-dark">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="font-pixel text-3xl text-white text-center mb-16 uppercase">Select Save Slot</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Slot 1 -->
+                <div class="bg-white pixel-border p-4 group cursor-pointer hover:bg-mario-coin transition text-center">
+                    <div class="bg-black aspect-video mb-4 pixel-border overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=400" class="w-full h-full object-cover opacity-80" alt="Networking">
+                    </div>
+                    <p class="font-pixel text-[8px] text-gray-500 mb-2 uppercase">File 01: Networking</p>
+                    <h3 class="font-pixel text-[10px] text-black">Konfigurasi Router</h3>
+                </div>
+                <!-- Slot 2 -->
+                <div class="bg-white pixel-border p-4 group cursor-pointer hover:bg-mario-coin transition text-center">
+                    <div class="bg-black aspect-video mb-4 pixel-border overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=400" class="w-full h-full object-cover opacity-80" alt="Life">
+                    </div>
+                    <p class="font-pixel text-[8px] text-gray-500 mb-2 uppercase">File 02: Life</p>
+                    <h3 class="font-pixel text-[10px] text-black">Keseharian Cyber Media</h3>
+                </div>
+                <!-- Slot 3: Coding -->
+                <div class="bg-white pixel-border p-4 group cursor-pointer hover:bg-mario-coin transition border-4 border-mario-red text-center">
+                    <div class="bg-black aspect-video mb-4 pixel-border overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=400" class="w-full h-full object-cover opacity-80" alt="Python">
+                    </div>
+                    <p class="font-pixel text-[8px] text-mario-red mb-2 uppercase font-bold">File 03: Coding</p>
+                    <h3 class="font-pixel text-[10px] text-black">Proyek Python</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-mario-dark py-12 text-center text-white border-t-8 border-mario-brick">
+        <p class="font-pixel text-[8px] text-gray-500 uppercase">
+            Thank You For Playing!<br>
+            &copy; 2026 Galih Ramadhan - SMK Cyber Media
+        </p>
+    </footer>
+
+</body>
+</html>
